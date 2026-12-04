@@ -29,6 +29,10 @@ if ( ! defined( 'WP_LOUPE_ADMIN_URL' ) ) {
 	define( 'WP_LOUPE_ADMIN_URL', 'https://plugins.local/wp-content/plugins/wp-loupe-admin/' );
 }
 
+if ( ! defined( 'WP_LOUPE_ADMIN_PATH' ) ) {
+	define( 'WP_LOUPE_ADMIN_PATH', dirname( __DIR__ ) . '/' );
+}
+
 if ( ! defined( 'WP_LOUPE_ADMIN_VERSION' ) ) {
 	define( 'WP_LOUPE_ADMIN_VERSION', '0.1.0-test' );
 }

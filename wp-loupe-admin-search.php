@@ -8,7 +8,8 @@
  * Author URI:        https://soderlind.no
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
- * Text Domain:       wp-loupe-admin-search
+ * Text Domain:       loupe-admin-search
+ * Domain Path:       /languages
  * Requires at least: 7.0
  * Tested up to:      7.0
  * Requires PHP:      8.3
@@ -108,6 +109,6 @@ function render_dependency_notice(): void {
 	}
 
 	echo '<div class="notice notice-error"><p>' .
-		esc_html__( 'Loupe - Admin Search requires the Loupe Search plugin to be active.', 'wp-loupe-admin-search' ) .
+		esc_html__( 'Loupe - Admin Search requires the Loupe Search plugin to be active.', 'loupe-admin-search' ) .
 		'</p></div>';
 }

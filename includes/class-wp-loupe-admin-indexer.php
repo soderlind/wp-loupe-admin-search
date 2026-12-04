@@ -52,7 +52,6 @@ class WP_Loupe_Admin_Indexer {
 			add_action( "save_post_{$post_type}", [ $this, 'on_save_post' ], 20, 3 );
 		}
 		add_action( 'wp_trash_post', [ $this, 'on_trash_post' ], 10, 2 );
-		add_filter( 'wp_loupe_field_post_content', 'wp_strip_all_tags' );
 	}
 
 	/**
