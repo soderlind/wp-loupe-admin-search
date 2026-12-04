@@ -30,7 +30,7 @@ final class AdminSearchTest extends TestCase {
 		Functions\expect( 'is_blog_admin' )->once()->andReturn( true );
 		Functions\expect( '__' )
 			->once()
-			->with( 'Loupe Search', 'wp-loupe-admin-search' )
+			->with( 'Loupe Search', 'loupe-admin-search' )
 			->andReturn( 'Loupe Search' );
 		Functions\expect( 'wp_add_dashboard_widget' )
 			->once()
@@ -70,6 +70,9 @@ final class AdminSearchTest extends TestCase {
 				true
 			);
 		Functions\expect( 'wp_create_nonce' )->once()->with( 'wp_rest' )->andReturn( 'test-nonce' );
+		Functions\expect( 'wp_set_script_translations' )
+			->once()
+			->with( 'wp-loupe-admin-addon', 'loupe-admin-search', WP_LOUPE_ADMIN_PATH . 'languages' );
 
 		Functions\when( '__' )->alias( static fn( string $text ): string => $text );
 

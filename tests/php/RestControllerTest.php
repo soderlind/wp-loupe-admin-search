@@ -99,7 +99,7 @@ final class RestControllerTest extends TestCase {
 		Functions\when( 'sanitize_key' )->alias( static fn( string $value ): string => $value );
 		Functions\expect( '__' )
 			->once()
-			->with( 'Missing or empty query parameter "q".', 'wp-loupe-admin-search' )
+			->with( 'Missing or empty query parameter "q".', 'loupe-admin-search' )
 			->andReturn( 'Missing or empty query parameter "q".' );
 
 		$result = $controller->handle_search( $request );
