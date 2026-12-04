@@ -3,7 +3,7 @@
  * Plugin Name:       Loupe - Admin Search
  * Plugin URI:        https://github.com/soderlind/wp-loupe-admin-search
  * Description:       Admin search add-on for Loupe Search.
- * Version:           1.4.0
+ * Version:           1.5.0
  * Author:            Per Soderlind
  * Author URI:        https://soderlind.no
  * License:           GPL-2.0+
@@ -27,7 +27,7 @@ if ( ! defined( 'WPINC' ) ) {
 define( 'WP_LOUPE_ADMIN_FILE', __FILE__ );
 define( 'WP_LOUPE_ADMIN_PATH', plugin_dir_path( WP_LOUPE_ADMIN_FILE ) );
 define( 'WP_LOUPE_ADMIN_URL', plugin_dir_url( WP_LOUPE_ADMIN_FILE ) );
-define( 'WP_LOUPE_ADMIN_VERSION', '1.4.0' );
+define( 'WP_LOUPE_ADMIN_VERSION', '1.5.0' );
 
 require_once WP_LOUPE_ADMIN_PATH . 'includes/functions.php';
 require_once WP_LOUPE_ADMIN_PATH . 'includes/class-wp-loupe-admin-loader.php';
