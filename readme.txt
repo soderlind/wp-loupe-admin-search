@@ -2,7 +2,7 @@
 Contributors: PerS
 Tags: admin search, search, loupe search, dashboard search, typo-tolerant
 Requires at least: 7.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.3
 Requires Plugins: loupe-search
 Stable tag: 1.4.0
