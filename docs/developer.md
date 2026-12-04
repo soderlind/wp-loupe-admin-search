@@ -114,7 +114,7 @@ Search endpoint with scope parameter. Also available at the deprecated `wp-loupe
 
 The plugin intercepts native WordPress admin search in three places:
 
-- **Posts list table** — via `posts_pre_query` filter in `WP_Loupe_Admin_Query_Integration`
+- **Posts list table** — via `pre_get_posts` in `WP_Loupe_Admin_Query_Integration`. The query is limited to the Loupe hits (`post__in`) and the search term is cleared, so WordPress still applies the list table's status, author, category and date filters, private-post permissions and pagination. Results are ordered by relevance unless a column sort is chosen.
 - **Users list table** — via `pre_get_users` in `WP_Loupe_Admin_User_Query_Integration`
 - **Comments list table** — via `pre_get_comments` in `WP_Loupe_Admin_Comment_Query_Integration`
 
@@ -148,7 +148,7 @@ wp loupe-admin status
 | `WP_Loupe_Admin_User_Indexer` | User indexing |
 | `WP_Loupe_Admin_Comment_Indexer` | Comment indexing |
 | `WP_Loupe_Admin_Plugin_Indexer` | Plugin indexing (non-DB source) |
-| `WP_Loupe_Admin_Query_Integration` | `posts_pre_query` interception |
+| `WP_Loupe_Admin_Query_Integration` | `pre_get_posts` interception |
 | `WP_Loupe_Admin_User_Query_Integration` | `pre_get_users` interception |
 | `WP_Loupe_Admin_Comment_Query_Integration` | `pre_get_comments` interception |
 | `WP_Loupe_Admin_Rest` | REST API endpoint |

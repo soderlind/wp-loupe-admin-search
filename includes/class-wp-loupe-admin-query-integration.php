@@ -11,9 +11,6 @@ class WP_Loupe_Admin_Query_Integration {
 	/** @var WP_Loupe_Admin_Indexer */
 	private $indexer;
 
-	/** @var bool */
-	private $is_handling_posts_query = false;
-
 	/**
 	 * @param array<int,string>      $post_types Indexed post types.
 	 * @param WP_Loupe_Admin_Indexer $indexer    Admin indexer instance.
@@ -26,54 +23,70 @@ class WP_Loupe_Admin_Query_Integration {
 	/**
 	 * Register native admin query hooks.
 	 *
+	 * Runs late so post__in set by other plugins (or the sticky view) is respected.
+	 *
 	 * @return void
 	 */
 	public function register(): void {
-		add_filter( 'posts_pre_query', [ $this, 'maybe_short_circuit_posts_query' ], 10, 2 );
+		add_action( 'pre_get_posts', [ $this, 'maybe_restrict_to_loupe_hits' ], 1000 );
 	}
 
 	/**
-	 * Short-circuit supported admin post search queries with Loupe Search results.
+	 * Replace the SQL LIKE search of supported admin list tables with Loupe Search hits.
 	 *
-	 * @param mixed     $posts Existing short-circuit value.
+	 * The query is restricted to the matching IDs and the search term is cleared,
+	 * so WordPress still applies the list table's status, author, taxonomy and
+	 * date filters, the read permission checks for private posts and pagination.
+	 * Results are ordered by relevance unless the user sorted by a column.
+	 *
 	 * @param \WP_Query $query Query instance.
-	 * @return mixed
+	 * @return void
 	 */
-	public function maybe_short_circuit_posts_query( $posts, \WP_Query $query ) {
-		if ( null !== $posts || ! $this->should_intercept_posts_query( $query ) ) {
-			return $posts;
+	public function maybe_restrict_to_loupe_hits( \WP_Query $query ): void {
+		if ( ! $this->should_intercept_posts_query( $query ) ) {
+			return;
 		}
 
 		$query_string = trim( (string) $query->get( 's' ) );
 		if ( '' === $query_string ) {
-			return $posts;
+			return;
 		}
 
 		$post_types = $this->get_query_post_types( $query );
 		if ( empty( $post_types ) ) {
-			return $posts;
+			return;
 		}
 
-		$hits = array_values( array_filter(
-			$this->indexer->search( $query_string, $post_types ),
-			static function ( $hit ) use ( $post_types ): bool {
-				return is_array( $hit )
-					&& ! empty( $hit[ 'id' ] )
-					&& ! empty( $hit[ 'post_type' ] )
-					&& in_array( (string) $hit[ 'post_type' ], $post_types, true );
+		$ids = [];
+		foreach ( $this->indexer->search( $query_string, $post_types ) as $hit ) {
+			if ( is_array( $hit ) && ! empty( $hit[ 'id' ] ) && in_array( (string) ( $hit[ 'post_type' ] ?? '' ), $post_types, true ) ) {
+				$ids[] = (int) $hit[ 'id' ];
 			}
-		) );
+		}
+		$ids = array_values( array_unique( $ids ) );
 
-		$per_page     = max( 1, (int) $query->get( 'posts_per_page' ) );
-		$current_page = max( 1, (int) $query->get( 'paged' ) );
-		$total        = count( $hits );
-		$offset       = ( $current_page - 1 ) * $per_page;
-		$page_hits    = array_slice( $hits, $offset, $per_page );
+		$existing = array_filter( array_map( 'intval', (array) $query->get( 'post__in' ) ) );
+		if ( ! empty( $existing ) ) {
+			$ids = array_values( array_intersect( $ids, $existing ) );
+		}
 
-		$query->found_posts   = $total;
-		$query->max_num_pages = max( 1, (int) ceil( $total / $per_page ) );
+		$query->set( 'post__in', empty( $ids ) ? [ 0 ] : $ids );
+		$query->set( 's', '' );
 
-		return $this->hydrate_posts( $page_hits );
+		if ( ! $this->has_requested_orderby() ) {
+			$query->set( 'orderby', 'post__in' );
+			$query->set( 'order', '' );
+		}
+	}
+
+	/**
+	 * Whether the user explicitly sorted the list table by a column.
+	 *
+	 * @return bool
+	 */
+	private function has_requested_orderby(): bool {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list table sort parameter.
+		return isset( $_GET[ 'orderby' ] ) && '' !== $_GET[ 'orderby' ];
 	}
 
 	/**
@@ -85,7 +98,7 @@ class WP_Loupe_Admin_Query_Integration {
 	private function should_intercept_posts_query( \WP_Query $query ): bool {
 		global $pagenow;
 
-		if ( $this->is_handling_posts_query || ! is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+		if ( ! is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
 			return false;
 		}
 
@@ -122,27 +135,4 @@ class WP_Loupe_Admin_Query_Integration {
 
 		return array_values( array_intersect( $this->post_types, $post_types ) );
 	}
-
-	/**
-	 * Convert hit IDs into WP_Post objects while preserving Loupe order.
-	 *
-	 * @param array<int,array<string,mixed>> $hits Current-page hits.
-	 * @return array<int,\WP_Post>
-	 */
-	private function hydrate_posts( array $hits ): array {
-		$posts                         = [];
-		$this->is_handling_posts_query = true;
-
-		foreach ( $hits as $hit ) {
-			$post = get_post( (int) $hit[ 'id' ] );
-			if ( $post instanceof \WP_Post ) {
-				$posts[] = $post;
-			}
-		}
-
-		$this->is_handling_posts_query = false;
-
-		return $posts;
-	}
-
 }

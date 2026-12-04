@@ -4,7 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Security
+- Searching Posts, Pages or another post type list in the admin no longer shows posts the user cannot see. The search used to return every Loupe hit, so an Author could find other users' private posts, and the list table's status, author, category and month filters were ignored. The search now only limits the native query to the matching posts, and WordPress applies its usual filters, permissions and pagination. Results are still ordered by relevance unless you sort by a column.
+
 ### Fixed
+- Searching a hierarchical post type such as Pages showed one result per page.
 - Works with Loupe Search 1.3.4 and later again. The add-on looked for the old `Soderlind\Plugin\WPLoupe\` classes and the unscoped `Loupe\Loupe\` library, so with current Loupe Search it never started: no REST route, no admin search. It now uses `Soderlind\Plugin\LoupeSearch\` and the scoped `Soderlind\Plugin\LoupeSearch\Vendor\Loupe\Loupe\` classes.
 - Reads Loupe Search's current settings (`loupe_search_custom_post_types`, `loupe_search_advanced`), falling back to the `wp_loupe_*` options from before Loupe Search 1.2.4. The indexed post types come from Loupe Search itself when available, so the `loupe_search_post_types` filter and settings stay in sync.
 
