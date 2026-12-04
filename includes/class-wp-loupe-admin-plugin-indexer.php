@@ -1,10 +1,10 @@
 <?php
 namespace Soderlind\Plugin\WPLoupeAdmin;
 
-use Loupe\Loupe\Config\TypoTolerance;
-use Loupe\Loupe\Configuration;
-use Loupe\Loupe\LoupeFactory;
-use Loupe\Loupe\SearchParameters;
+use Soderlind\Plugin\LoupeSearch\Vendor\Loupe\Loupe\Config\TypoTolerance;
+use Soderlind\Plugin\LoupeSearch\Vendor\Loupe\Loupe\Configuration;
+use Soderlind\Plugin\LoupeSearch\Vendor\Loupe\Loupe\LoupeFactory;
+use Soderlind\Plugin\LoupeSearch\Vendor\Loupe\Loupe\SearchParameters;
 
 /**
  * Admin-specific Loupe indexer for installed WordPress plugins.
@@ -292,7 +292,7 @@ class WP_Loupe_Admin_Plugin_Indexer {
 			}
 		}
 
-		$advanced = (array) get_option( 'wp_loupe_advanced', [] );
+		$advanced = (array) loupe_option( 'advanced' );
 
 		$configuration = Configuration::create()
 			->withPrimaryKey( 'id' )

@@ -7,7 +7,7 @@
  * having the Loupe library installed in this plugin.
  */
 
-namespace Loupe\Loupe\Config {
+namespace Soderlind\Plugin\LoupeSearch\Vendor\Loupe\Loupe\Config {
 	class TypoTolerance {
 		/** @return self */
 		public static function create(): self {
@@ -46,9 +46,9 @@ namespace Loupe\Loupe\Config {
 	}
 }
 
-namespace Loupe\Loupe {
+namespace Soderlind\Plugin\LoupeSearch\Vendor\Loupe\Loupe {
 
-	use Loupe\Loupe\Config\TypoTolerance;
+	use Soderlind\Plugin\LoupeSearch\Vendor\Loupe\Loupe\Config\TypoTolerance;
 
 	class Configuration {
 		/** @return self */

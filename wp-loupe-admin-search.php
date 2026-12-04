@@ -28,6 +28,7 @@ define( 'WP_LOUPE_ADMIN_PATH', plugin_dir_path( WP_LOUPE_ADMIN_FILE ) );
 define( 'WP_LOUPE_ADMIN_URL', plugin_dir_url( WP_LOUPE_ADMIN_FILE ) );
 define( 'WP_LOUPE_ADMIN_VERSION', '1.4.0' );
 
+require_once WP_LOUPE_ADMIN_PATH . 'includes/functions.php';
 require_once WP_LOUPE_ADMIN_PATH . 'includes/class-wp-loupe-admin-loader.php';
 
 // Update checker via GitHub releases.
@@ -48,15 +49,15 @@ if ( ! class_exists( \Soderlind\WordPress\GitHubUpdater::class ) ) {
  * @return bool
  */
 function ensure_wp_loupe_loaded(): bool {
-	if ( class_exists( '\\Soderlind\\Plugin\\WPLoupe\\WP_Loupe_Search_Engine' ) ) {
+	if ( class_exists( '\\Soderlind\\Plugin\\LoupeSearch\\WP_Loupe_Search_Engine' ) ) {
 		return true;
 	}
 
-	if ( class_exists( '\\Soderlind\\Plugin\\WPLoupe\\WP_Loupe_Loader' ) ) {
-		\Soderlind\Plugin\WPLoupe\WP_Loupe_Loader::get_instance();
+	if ( class_exists( '\\Soderlind\\Plugin\\LoupeSearch\\WP_Loupe_Loader' ) ) {
+		\Soderlind\Plugin\LoupeSearch\WP_Loupe_Loader::get_instance();
 	}
 
-	return class_exists( '\\Soderlind\\Plugin\\WPLoupe\\WP_Loupe_Search_Engine' );
+	return class_exists( '\\Soderlind\\Plugin\\LoupeSearch\\WP_Loupe_Search_Engine' );
 }
 
 /**
@@ -86,11 +87,7 @@ function bootstrap(): void {
 			// search only needs the UI class and talks to the REST API, so register
 			// it independently of the full loader.
 			require_once WP_LOUPE_ADMIN_PATH . 'includes/class-wp-loupe-admin-search.php';
-			$options    = get_option( 'wp_loupe_custom_post_types', [] );
-			$post_types = ! empty( $options['wp_loupe_post_type_field'] )
-				? (array) $options['wp_loupe_post_type_field']
-				: [ 'post', 'page' ];
-			$admin_search = new WP_Loupe_Admin_Search( $post_types );
+			$admin_search = new WP_Loupe_Admin_Search( indexed_post_types() );
 			$admin_search->register();
 		}
 		return;
