@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - Searching Posts, Pages or another post type list in the admin no longer shows posts the user cannot see. The search used to return every Loupe hit, so an Author could find other users' private posts, and the list table's status, author, category and month filters were ignored. The search now only limits the native query to the matching posts, and WordPress applies its usual filters, permissions and pagination. Results are still ordered by relevance unless you sort by a column.
 
 ### Changed
+- Tested up to WordPress 7.2.
 - Text domain is now `loupe-admin-search`, matching the plugin's name after the rename to Loupe Search. The plugin slug, folder and update channel stay `wp-loupe-admin-search`. Translations must be renamed from `wp-loupe-admin-search-{locale}.*` to `loupe-admin-search-{locale}.*`.
 
 ### Fixed
