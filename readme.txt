@@ -5,7 +5,7 @@ Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
 Requires Plugins: loupe-search
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -57,6 +57,9 @@ Yes — use the `loupe_admin_search_schema` filter. See the [developer documenta
 Open an issue on GitHub: https://github.com/soderlind/wp-loupe-admin-search/issues
 
 == Changelog ==
+
+= 1.5.1 =
+* Fixed: The admin index no longer fails with a fatal error in wp-admin when a post type has a taxonomy whose slug contains a hyphen, such as bbPress's `topic-tag`.
 
 = 1.5.0 =
 * Security: Admin post search no longer shows posts the user cannot see. It now respects the list table's filters, permissions and pagination.
