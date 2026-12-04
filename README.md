@@ -22,7 +22,7 @@ A faster, smarter search experience for the WordPress admin. This add-on replace
 
 - WordPress 7.0+
 - PHP 8.3+
-- [Loupe Search](https://github.com/soderlind/loupe-search) plugin active
+- [Loupe Search](https://github.com/soderlind/loupe-search) 1.3.4 or later, active
 
 ## Installation
 

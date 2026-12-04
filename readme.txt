@@ -29,7 +29,7 @@ Loupe - Admin Search replaces the default WordPress admin search with fast, typo
 
 * WordPress 6.8 or higher
 * PHP 8.3 or higher
-* [Loupe Search](https://github.com/soderlind/loupe-search) plugin active
+* [Loupe Search](https://github.com/soderlind/loupe-search) 1.3.4 or later, active
 
 == Installation ==
 

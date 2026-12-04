@@ -546,7 +546,7 @@ class WP_Loupe_Admin_REST {
 			return $this->indexer->search( $query );
 		}
 
-		$class_name = '\\Soderlind\\Plugin\\WPLoupe\\WP_Loupe_Search_Engine';
+		$class_name = '\\Soderlind\\Plugin\\LoupeSearch\\WP_Loupe_Search_Engine';
 		if ( ! class_exists( $class_name ) ) {
 			return [];
 		}

@@ -136,16 +136,7 @@ class WP_Loupe_Admin_Loader {
 	 * @return void
 	 */
 	private function setup_post_types(): void {
-		$options = get_option( 'wp_loupe_custom_post_types', [] );
-
-		if ( ! empty( $options ) && isset( $options[ 'wp_loupe_post_type_field' ] ) ) {
-			$this->post_types = (array) $options[ 'wp_loupe_post_type_field' ];
-		} else {
-			$this->post_types = [ 'post', 'page' ];
-		}
-
-		/** This filter is documented in Loupe Search's class-wp-loupe-loader.php */
-		$this->post_types = apply_filters( 'loupe_search_post_types', $this->post_types );
+		$this->post_types = indexed_post_types();
 	}
 
 }

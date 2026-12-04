@@ -4,10 +4,11 @@ declare(strict_types=1);
 require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 
 // Loupe library stubs — needed so the admin indexer class can be loaded without the real library.
-if ( ! class_exists( 'Loupe\\Loupe\\Configuration' ) ) {
+if ( ! class_exists( 'Soderlind\\Plugin\\LoupeSearch\\Vendor\\Loupe\\Loupe\\Configuration' ) ) {
 	require_once __DIR__ . '/stubs/loupe-stubs.php';
 }
 
+require_once dirname( __DIR__ ) . '/includes/functions.php';
 require_once dirname( __DIR__ ) . '/includes/class-wp-loupe-admin-paths.php';
 require_once dirname( __DIR__ ) . '/includes/class-wp-loupe-admin-rest.php';
 require_once dirname( __DIR__ ) . '/includes/class-wp-loupe-admin-search.php';
@@ -235,6 +236,6 @@ if ( ! class_exists( 'WP_Loupe_Search_Engine_Test_Double' ) ) {
 	}
 }
 
-if ( ! class_exists( 'Soderlind\\Plugin\\WPLoupe\\WP_Loupe_Search_Engine' ) ) {
-	class_alias( 'WP_Loupe_Search_Engine_Test_Double', 'Soderlind\\Plugin\\WPLoupe\\WP_Loupe_Search_Engine' );
+if ( ! class_exists( 'Soderlind\\Plugin\\LoupeSearch\\WP_Loupe_Search_Engine' ) ) {
+	class_alias( 'WP_Loupe_Search_Engine_Test_Double', 'Soderlind\\Plugin\\LoupeSearch\\WP_Loupe_Search_Engine' );
 }
