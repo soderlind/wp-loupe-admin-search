@@ -119,11 +119,12 @@ class WP_Loupe_Admin_Schema {
 		// Add taxonomy fields for this post type.
 		$taxonomies = $this->get_post_type_taxonomies( $post_type );
 		foreach ( $taxonomies as $taxonomy ) {
-			$fields[ 'taxonomy_' . $taxonomy ] = [
+			$fields[ self::taxonomy_field_name( $taxonomy ) ] = [
 				'searchable' => true,
 				'filterable' => true,
 				'sortable'   => false,
 				'weight'     => 1.5,
+				'taxonomy'   => $taxonomy,
 			];
 		}
 
@@ -230,6 +231,19 @@ class WP_Loupe_Admin_Schema {
 				'weight'     => 0.0,
 			],
 		];
+	}
+
+	/**
+	 * Index field name for a taxonomy.
+	 *
+	 * Loupe attribute names may only hold letters, numbers and underscores,
+	 * so slugs such as bbPress's "topic-tag" become "taxonomy_topic_tag".
+	 *
+	 * @param string $taxonomy Taxonomy slug.
+	 * @return string
+	 */
+	public static function taxonomy_field_name( string $taxonomy ): string {
+		return 'taxonomy_' . preg_replace( '/[^A-Za-z0-9_]/', '_', $taxonomy );
 	}
 
 	/**
