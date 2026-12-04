@@ -66,6 +66,23 @@ final class AdminSchemaTest extends TestCase {
 		self::assertSame( 1.5, $fields[ 'taxonomy_category' ][ 'weight' ] );
 	}
 
+	public function test_hyphenated_taxonomy_gets_a_valid_loupe_field_name(): void {
+		self::assertSame( 'taxonomy_topic_tag', WP_Loupe_Admin_Schema::taxonomy_field_name( 'topic-tag' ) );
+		self::assertSame( 'taxonomy_post_tag', WP_Loupe_Admin_Schema::taxonomy_field_name( 'post_tag' ) );
+		self::assertMatchesRegularExpression(
+			'/^[a-zA-Z][a-zA-Z0-9_]{0,63}$/',
+			WP_Loupe_Admin_Schema::taxonomy_field_name( 'a-b.c' )
+		);
+	}
+
+	public function test_taxonomy_fields_keep_the_real_slug(): void {
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+
+		$fields = ( new WP_Loupe_Admin_Schema() )->get_fields( 'post' );
+
+		self::assertSame( 'post_tag', $fields[ 'taxonomy_post_tag' ][ 'taxonomy' ] );
+	}
+
 	public function test_custom_post_type_has_no_taxonomy_fallback(): void {
 		Functions\when( 'apply_filters' )->returnArg( 2 );
 

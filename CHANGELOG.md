@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.5.1 - 2026-12-04
+
+### Fixed
+- The admin index no longer fails with a fatal error in wp-admin when a post type has a taxonomy whose slug contains a hyphen, such as bbPress's `topic-tag`. Loupe field names may only hold letters, numbers and underscores, so the field is now named `taxonomy_topic_tag`.
+
 ## 1.5.0 - 2026-12-04
 
 ### Security

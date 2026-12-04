@@ -403,7 +403,7 @@ class WP_Loupe_Admin_Indexer {
 				continue;
 			}
 
-			$value = $this->resolve_field_value( $post, $field_name );
+			$value = $this->resolve_field_value( $post, $field_name, $settings );
 			$value = $this->sanitize_field_value( $value );
 
 			if ( null !== $value ) {
@@ -424,9 +424,10 @@ class WP_Loupe_Admin_Indexer {
 	 *
 	 * @param \WP_Post $post       Post object.
 	 * @param string   $field_name Field name from the schema.
+	 * @param array    $settings   Field settings from the schema.
 	 * @return mixed Raw field value.
 	 */
-	private function resolve_field_value( \WP_Post $post, string $field_name ) {
+	private function resolve_field_value( \WP_Post $post, string $field_name, array $settings = [] ) {
 		// Virtual: author display name.
 		if ( 'author_name' === $field_name ) {
 			$author = get_userdata( (int) $post->post_author );
@@ -435,7 +436,8 @@ class WP_Loupe_Admin_Indexer {
 
 		// Taxonomy fields (taxonomy_category, taxonomy_post_tag, etc.).
 		if ( 0 === strpos( $field_name, 'taxonomy_' ) ) {
-			$taxonomy = substr( $field_name, 9 );
+			// The field name may be sanitized (topic-tag => topic_tag); the schema keeps the real slug.
+			$taxonomy = (string) ( $settings[ 'taxonomy' ] ?? substr( $field_name, 9 ) );
 			$terms    = wp_get_post_terms( $post->ID, $taxonomy, [ 'fields' => 'names' ] );
 			if ( ! is_wp_error( $terms ) && ! empty( $terms ) ) {
 				return $terms;
