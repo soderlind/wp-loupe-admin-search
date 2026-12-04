@@ -5,7 +5,7 @@ Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
 Requires Plugins: loupe-search
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -57,6 +57,14 @@ Yes — use the `loupe_admin_search_schema` filter. See the [developer documenta
 Open an issue on GitHub: https://github.com/soderlind/wp-loupe-admin-search/issues
 
 == Changelog ==
+
+= 1.5.0 =
+* Security: Admin post search no longer shows posts the user cannot see. It now respects the list table's filters, permissions and pagination.
+* Fixed: Works with Loupe Search 1.3.4 and later again, and reads Loupe Search's current settings.
+* Fixed: Searching Pages showed one result per page.
+* Fixed: The search modal's JavaScript strings can be translated; no more deprecation notice when indexing.
+* Changed: Text domain is now `loupe-admin-search`. Rename existing translation files from `wp-loupe-admin-search-{locale}.*` to `loupe-admin-search-{locale}.*`.
+* Tested up to WordPress 7.2.
 
 = 1.4.0 =
 * Requires WordPress 7.0 or later.

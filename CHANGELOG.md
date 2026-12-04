@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## 1.5.0 - 2026-12-04
 
 ### Security
 - Searching Posts, Pages or another post type list in the admin no longer shows posts the user cannot see. The search used to return every Loupe hit, so an Author could find other users' private posts, and the list table's status, author, category and month filters were ignored. The search now only limits the native query to the matching posts, and WordPress applies its usual filters, permissions and pagination. Results are still ordered by relevance unless you sort by a column.
